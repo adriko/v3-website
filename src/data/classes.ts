@@ -225,7 +225,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
   {
     id: "zumba",
     zone: "fitness",
-    title: "Zumba (45 min)",
+    title: "Zumba",
     subtitle: "Taniec & Spalanie",
     filterCategory: "Zumba",
     level: "Dla każdego",
