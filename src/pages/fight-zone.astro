@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SeasonalBanner from "../components/SeasonalBanner.astro";
 import Navbar from "../components/Navbar.astro";
 import ScheduleBoard from "../components/ScheduleBoard.astro";
 import Contact from "../components/Contact.astro";
@@ -11,7 +10,6 @@ import { FIGHT_DISCIPLINES, FIGHT_AGE_GROUPS } from "../data/classes";
   title="Fight Zone & KSW Sokół Jarosław • Boks, Kickboxing, MMA, Ju-Jitsu, Krav Maga | V3 Klub"
   description="Sekcja sportów walki w V3 Klub Jarosław prowadzona z KSW Sokół. Pełnowymiarowy ring, mata zapaśnicza oraz treningi Boksu, Kickboxingu, MMA, SSW Cobra Ju-Jitsu i Krav Magi."
 >
-  <SeasonalBanner />
   <Navbar />
 
   <main>
@@ -95,6 +93,7 @@ import { FIGHT_DISCIPLINES, FIGHT_AGE_GROUPS } from "../data/classes";
         </div>
       </div>
     </section>
+
     <!-- Czyste panele 6 Dyscyplin -->
     <section class="border-b border-white/10 bg-v3-dark py-14 sm:py-16 lg:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -191,6 +190,7 @@ import { FIGHT_DISCIPLINES, FIGHT_AGE_GROUPS } from "../data/classes";
         </div>
       </div>
     </section>
+
     <!-- Podział na 6 Grup Wiekowych -->
     <section class="border-b border-white/10 bg-v3-surface/40 py-14 sm:py-16 lg:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -213,46 +213,44 @@ import { FIGHT_DISCIPLINES, FIGHT_AGE_GROUPS } from "../data/classes";
             const stepNum = String(idx + 1).padStart(2, "0");
             return (
               <div
-                class={`relative flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 ${group.pro ? "border-v3-red/50 bg-v3-surface" : "border-white/10 bg-v3-surface hover:border-v3-red/40"}`}
+                class={`relative flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 ${
+                  group.pro
+                    ? "border-v3-red/50 bg-v3-surface"
+                    : "border-white/10 bg-v3-surface hover:border-v3-red/40"
+                }`}
               >
-                {" "}
                 <div>
-                  {" "}
                   <div class="flex items-center justify-between gap-2 mb-3">
-                    {" "}
                     <span class="rounded-lg border border-white/10 bg-v3-card px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-zinc-300">
-                      {" "}
-                      {group.subtitle}{" "}
-                    </span>{" "}
+                      {group.subtitle}
+                    </span>
                     <span class="font-display text-2xl font-black text-white/15 select-none">
-                      {" "}
-                      {stepNum}{" "}
-                    </span>{" "}
-                  </div>{" "}
+                      {stepNum}
+                    </span>
+                  </div>
+
                   <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase leading-none tracking-tight text-v3-red">
-                    {" "}
-                    {group.name}{" "}
-                  </h3>{" "}
+                    {group.name}
+                  </h3>
+
                   <p class="mt-3 text-sm leading-relaxed text-zinc-300">
-                    {" "}
-                    {group.desc}{" "}
-                  </p>{" "}
-                </div>{" "}
+                    {group.desc}
+                  </p>
+                </div>
+
                 <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-                  {" "}
                   <span class="inline-flex items-center rounded-lg bg-v3-card border border-white/10 px-3 py-1.5 text-xs font-bold text-white">
-                    {" "}
-                    Wiek: {group.age}{" "}
-                  </span>{" "}
+                    Wiek: {group.age}
+                  </span>
                   <span class="inline-flex items-center rounded-lg bg-v3-red/15 border border-v3-red/30 px-3 py-1.5 text-xs font-bold text-v3-red">
-                    {" "}
-                    Czas: {group.duration}{" "}
-                  </span>{" "}
-                </div>{" "}
+                    Czas: {group.duration}
+                  </span>
+                </div>
               </div>
             );
           })}
         </div>
+
         <!-- Pierwszy trening – co zabrać? -->
         <div class="mt-12 rounded-3xl border border-white/10 bg-v3-dark p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-white/10">
@@ -261,15 +259,14 @@ import { FIGHT_DISCIPLINES, FIGHT_AGE_GROUPS } from "../data/classes";
               <span class="text-v3-lime">co zabrać?</span>
             </h3>
             <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">
-              {" "}
-              Poradnik dla początkujących{" "}
+              Poradnik dla początkujących
             </span>
           </div>
+
           <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
             <div class="rounded-2xl border border-white/8 bg-v3-surface p-5">
               <span class="text-xs font-extrabold uppercase tracking-wider text-v3-lime block">
-                {" "}
-                01. Wygodny strój sportowy{" "}
+                01. Wygodny strój sportowy
               </span>
               <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
                 Koszulka, spodenki lub legginsy bez zamków i metalowych
@@ -278,8 +275,7 @@ import { FIGHT_DISCIPLINES, FIGHT_AGE_GROUPS } from "../data/classes";
             </div>
             <div class="rounded-2xl border border-white/8 bg-v3-surface p-5">
               <span class="text-xs font-extrabold uppercase tracking-wider text-v3-lime block">
-                {" "}
-                02. Ćwiczymy na macie{" "}
+                02. Ćwiczymy na macie
               </span>
               <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
                 Na matę wchodzimy boso lub w czystym obuwiu
@@ -288,8 +284,7 @@ import { FIGHT_DISCIPLINES, FIGHT_AGE_GROUPS } from "../data/classes";
             </div>
             <div class="rounded-2xl border border-white/8 bg-v3-surface p-5">
               <span class="text-xs font-extrabold uppercase tracking-wider text-v3-lime block">
-                {" "}
-                03. Sprzęt na start{" "}
+                03. Sprzęt na start
               </span>
               <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
                 Na pierwsze zajęcia lub czwartkowy trening dla początkujących
@@ -301,15 +296,18 @@ import { FIGHT_DISCIPLINES, FIGHT_AGE_GROUPS } from "../data/classes";
         </div>
       </div>
     </section>
+
     <ScheduleBoard
       initialZone="fight"
       lockedZone={true}
       title="Grafik Fight Zone"
       subtitle="Wybierz dyscyplinę poniżej, aby wyświetlić tylko jej dni i godziny treningowe."
-    />{" "}
+    />
+
     <Contact />
   </main>
 </Layout>
+
 <script>
   document
     .querySelectorAll<HTMLButtonElement>(".jump-to-schedule-btn")
