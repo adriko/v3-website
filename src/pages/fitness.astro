@@ -38,16 +38,16 @@ const gymFeatures = [
   <main>
     <!-- Nagłówek podstrony Siłownia & Fitness -->
     <section class="relative overflow-hidden border-b border-white/10 bg-v3-dark py-12 sm:py-16 lg:py-20">
-      <!-- Subtelne zdjęcie sali siłowni (gym1.png z odcięciem białych ramek via scale-125) -->
+      <!-- Subtelne zdjęcie głównej sali Bodytone (wyłącznie Desktop) -->
       <div class="hidden lg:block absolute inset-y-0 right-0 w-3/5 overflow-hidden pointer-events-none select-none">
         <img
-          src="/images/gym1.png"
-          alt="Strefa maszyn Bodytone i wolnych ciężarów Tiguar w V3 Klub Jarosław"
+          src="/images/20261125_081238.jpg"
+          alt="Strefa maszyn Bodytone i wolnych ciężarów w V3 Klub Jarosław"
           width="1200"
           height="900"
           loading="eager"
           decoding="async"
-          class="h-full w-full object-cover object-center scale-125 opacity-40"
+          class="h-full w-full object-cover object-center opacity-40"
         />
         <div class="absolute inset-0 bg-linear-to-r from-v3-dark via-v3-dark/75 to-transparent"></div>
         <div class="absolute inset-0 bg-linear-to-t from-v3-dark via-transparent to-v3-dark/60"></div>
@@ -188,7 +188,11 @@ const gymFeatures = [
                         height="400"
                         loading="lazy"
                         decoding="async"
-                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        class={`h-full w-full object-cover transition duration-500 ${
+                          item.cropWhiteBorders
+                            ? "scale-[1.85] group-hover:scale-[1.92]"
+                            : "group-hover:scale-105"
+                        }`}
                       />
                       <div class="absolute inset-0 bg-linear-to-t from-v3-surface via-v3-surface/20 to-transparent" />
                       <span
@@ -295,7 +299,7 @@ const gymFeatures = [
           <div class="lg:col-span-6">
             <div class="relative overflow-hidden rounded-3xl border border-pink-500/30 bg-v3-surface shadow-2xl">
               <img
-                src="/images/women-zone.jpg"
+                src="/images/20261125_081458(1)(1).jpg"
                 alt="Strefa Kobiet w V3 Klub Jarosław"
                 width="800"
                 height="600"

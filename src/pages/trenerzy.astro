@@ -57,7 +57,6 @@ const gymCount = sortedTrainers.filter((t) => t.zone === "gym").length;
             </p>
           </div>
 
-          <!-- Pasek filtrowania: wszystkie 3 przyciski w jednej linii bez łamania -->
           <div class="inline-flex items-center gap-1 rounded-2xl border border-white/10 bg-v3-surface p-1.5 self-start lg:self-auto shrink-0 overflow-x-auto max-w-full no-scrollbar">
             <button
               type="button"
@@ -90,10 +89,17 @@ const gymCount = sortedTrainers.filter((t) => t.zone === "gym").length;
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {sortedTrainers.map((t: Trainer) => {
             const isFight = t.zone === "fight";
-            const initials = t.name
-              .split(" ")
-              .map((n: string) => n[0])
-              .join("");
+            const isWomenZone = Boolean(t.specialLink);
+            const contourStroke = isFight
+              ? "#ff2a2a"
+              : isWomenZone
+                ? "#f472b6"
+                : "#c8ff00";
+            const badgeTone = isFight
+              ? "border-v3-red/30 bg-v3-red/10 text-red-400"
+              : isWomenZone
+                ? "border-pink-500/30 bg-pink-500/10 text-pink-400"
+                : "border-v3-lime/30 bg-v3-lime/10 text-v3-lime";
 
             return (
               <article
@@ -104,36 +110,49 @@ const gymCount = sortedTrainers.filter((t) => t.zone === "gym").length;
                 }`}
               >
                 <div>
-                  <div class="relative w-full h-52 sm:h-56 rounded-2xl overflow-hidden border border-white/5 bg-v3-card mb-5 flex items-center justify-center">
-                    {t.image ? (
-                      <img
-                        src={t.image}
-                        alt={t.name}
-                        loading="lazy"
-                        decoding="async"
-                        class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105"
+                  <div class="relative w-full h-52 sm:h-56 rounded-2xl overflow-hidden border border-white/8 bg-v3-dark bg-v3-grid mb-5 flex flex-col items-center justify-center">
+                    <span
+                      class={`absolute top-3 left-3 rounded-lg border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur-md ${badgeTone}`}
+                    >
+                      {isFight ? "KSW Sokół & V3" : "V3 Siłownia & Fitness"}
+                    </span>
+
+                    <svg
+                      viewBox="0 0 160 160"
+                      class="w-36 h-36 sm:w-40 sm:h-40 transition-transform duration-500 group-hover:scale-105"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="80"
+                        cy="80"
+                        r="62"
+                        stroke="rgba(255,255,255,0.08)"
+                        stroke-width="1.2"
+                        stroke-dasharray="4 4"
                       />
-                    ) : (
-                      <div class="w-full h-full flex flex-col items-center justify-center bg-v3-card text-center p-4 relative">
-                        <div
-                          class={`w-16 h-16 rounded-full border-2 flex items-center justify-center font-display text-2xl font-extrabold tracking-wider mb-2 z-10 ${
-                            isFight
-                              ? "border-v3-red/40 bg-v3-red/10 text-v3-red"
-                              : "border-v3-lime/40 bg-v3-lime/10 text-v3-lime"
-                          }`}
-                        >
-                          {initials}
-                        </div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 z-10">
-                          {isFight ? "KSW Sokół & V3" : "V3 Siłownia & Fitness"}
-                        </span>
-                      </div>
-                    )}
+                      <circle
+                        cx="80"
+                        cy="54"
+                        r="21"
+                        fill="rgba(255,255,255,0.03)"
+                        stroke={contourStroke}
+                        stroke-width="2.2"
+                      />
+                      <path
+                        d="M34 134 C36 105, 54 90, 80 90 C106 90, 124 105, 126 134"
+                        fill="rgba(255,255,255,0.03)"
+                        stroke={contourStroke}
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
 
                     <div class="absolute inset-0 bg-linear-to-t from-v3-dark via-transparent to-transparent pointer-events-none" />
 
                     {t.leadsClasses && (
-                      <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-v3-dark/95 backdrop-blur-md text-white border border-white/10 leading-tight">
+                      <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-v3-surface/95 backdrop-blur-md text-white border border-white/10 leading-tight">
                         <svg
                           class={`h-3.5 w-3.5 shrink-0 ${
                             isFight ? "text-v3-red" : "text-v3-lime"

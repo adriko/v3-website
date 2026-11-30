@@ -6,43 +6,51 @@ const galleryImages = [
     src: "/images/v3-gym-brick.jpeg",
     title: "Strefa Cardio & Ceglana Ściana z Logo V3",
     tag: "Park Maszyn",
-    cropWhiteBorders: false,
   },
   {
-    src: "/images/boks2.jpg",
-    title: "Profesjonalny Ring Bokserski & Sprzęt Sparingowy",
-    tag: "Fight Zone",
-    cropWhiteBorders: false,
-  },
-  {
-    src: "/images/women-zone.jpg",
-    title: "Prywatna Różowa Strefa wyłącznie dla Kobiet",
-    tag: "Women Zone",
-    cropWhiteBorders: false,
-  },
-  {
-    src: "/images/silownia2.jpg",
-    title: "Strefa Maszyn Izolowanych Bodytone & Mural",
+    src: "/images/20261125_081238.jpg",
+    title: "Główna Sala Siłowni Bodytone & SolidRock",
     tag: "Siłownia",
-    cropWhiteBorders: false,
   },
   {
-    src: "/images/silownia3.jpg",
-    title: "Strefa Wolnych Ciężarów, Hantle i Sztangi",
+    src: "/images/20261125_081307.jpg",
+    title: "Strefa Wolnych Ciężarów, Sztang i Hantli Tiguar",
     tag: "Ciężary",
-    cropWhiteBorders: false,
   },
   {
-    src: "/images/fight1.png",
+    src: "/images/20261125_081331.jpg",
+    title: "Sala Fitness & Zajęć Grupowych",
+    tag: "Fitness Studio",
+  },
+  {
+    src: "/images/20261125_081458(1)(1).jpg",
+    title: "Prywatna Strefa Kobiet z Lustrem LED",
+    tag: "Pink Zone",
+  },
+  {
+    src: "/images/20261125_081547(1).jpg",
+    title: "Strefa Wellness & Roll-Shaper „Booty Heaven”",
+    tag: "Wellness",
+  },
+  {
+    src: "/images/20261125_082001.jpg",
+    title: "Ring Bokserski Fight Zone & KSW Sokół",
+    tag: "Fight Zone",
+  },
+  {
+    src: "/images/file_00000000534c8210bcabe5f8f6fff1a6.png",
     title: "Główna Mata Sportów Walki & Strefa Worków",
     tag: "Sala Walk",
-    cropWhiteBorders: true,
   },
   {
-    src: "/images/recepcja1.png",
-    title: "Recepcja Klubu, Strefa Chillout & Odżywki",
-    tag: "Recepcja V3",
-    cropWhiteBorders: true,
+    src: "/images/20261125_081742.jpg",
+    title: "Nowoczesne Szatnie Klubowe",
+    tag: "Szatnie",
+  },
+  {
+    src: "/images/20261125_081849(1).jpg",
+    title: "Szatnia Strefy Fight Zone",
+    tag: "Zaplecze",
   },
 ];
 ---
@@ -55,7 +63,7 @@ const galleryImages = [
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-v3-lime/10 border border-v3-lime/30 text-v3-lime text-xs font-bold uppercase tracking-wider mb-3">
-          <span>Zdjęcia z Klubu • Google Maps</span>
+          <span>Zdjęcia z Klubu • ul. Poniatowskiego 24</span>
         </div>
 
         <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-white leading-none">
@@ -98,7 +106,7 @@ const galleryImages = [
           <img
             src={img.src}
             alt={img.title}
-            class={`w-full h-full object-cover object-center ${img.cropWhiteBorders ? "scale-[1.85]" : ""}`}
+            class="w-full h-full object-cover object-center"
             loading={index === 0 ? "eager" : "lazy"}
           />
           <div class="absolute inset-0 bg-linear-to-t from-v3-dark via-v3-dark/25 to-v3-dark/30"></div>

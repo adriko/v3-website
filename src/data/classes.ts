@@ -8,6 +8,7 @@ export interface ClubClassInfo {
   focus: string;
   description: string;
   image?: string;
+  cropWhiteBorders?: boolean;
   accentColor: string;
   featured?: boolean;
 }
@@ -32,7 +33,7 @@ export const FIGHT_DISCIPLINES: ClubClassInfo[] = [
     focus: "Dynamika • Kondycja • Technika",
     description:
       "Połączenie klasycznych technik bokserskich z dynamicznymi kopnięciami na wszystkich wysokościach. Treningi prowadzone przez licencjonowaną kadrę KSW Sokół Jarosław rozwijają koordynację, szybkość reakcji oraz żelazną kondycję — zarówno w grupach rekreacyjnych, jak i zawodniczej kadrze Fight Team.",
-    image: "/images/fight1.png",
+    image: "/images/file_00000000534c8210bcabe5f8f6fff1a6.png",
     accentColor: "text-v3-red border-v3-red/30 bg-v3-red/10",
   },
   {
@@ -58,7 +59,7 @@ export const FIGHT_DISCIPLINES: ClubClassInfo[] = [
     focus: "Stójka • Zapasy • Parter",
     description:
       "Kompleksowe przygotowanie łączące uderzenia w stójce, klincz, obalenia zapaśnicze oraz kontrolę i poddania w parterze. Zajęcia odbywają się na profesjonalnej macie zapaśniczej pod okiem czynnych zawodników sceny zawodowej.",
-    image: "/images/fight1.png",
+    image: "/images/file_00000000f13c81f49bcfbde0df7700e7.png",
     accentColor: "text-cyan-400 border-cyan-400/30 bg-cyan-400/10",
   },
   {
@@ -72,6 +73,7 @@ export const FIGHT_DISCIPLINES: ClubClassInfo[] = [
     description:
       "Tradycyjny, rozbudowany system walki wręcz oparty na rzutach, dźwigniach na stawy, duszeniach oraz skutecznej kontroli przeciwnika w bliskim dystansie i parterze.",
     image: "/images/fight1.png",
+    cropWhiteBorders: true,
     accentColor: "text-purple-400 border-purple-400/30 bg-purple-400/10",
   },
   {
@@ -84,7 +86,7 @@ export const FIGHT_DISCIPLINES: ClubClassInfo[] = [
     focus: "Refleks • Obrona • Pewność siebie",
     description:
       "Praktyczny system obrony przed realnym zagrożeniem bez reguł sportowych. Nauka szybkiej oceny sytuacji, uwalniania się z chwytów, obrony przed uderzeniami oraz bezpiecznego reagowania w stresie.",
-    image: "/images/boks2.jpg",
+    image: "/images/silownia3.jpg",
     accentColor: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
   },
   {
@@ -97,7 +99,7 @@ export const FIGHT_DISCIPLINES: ClubClassInfo[] = [
     focus: "Podstawy • Bezpieczeństwo • Pozycja",
     description:
       "Dedykowane zajęcia dla osób, które nigdy wcześniej nie trenowały sportów walki. W spokojnym tempie poznasz podstawową pozycję, poruszanie się, wyprowadzanie prostych ciosów oraz kopnięć i zasady bezpieczeństwa na macie.",
-    image: "/images/boks2.jpg",
+    image: "/images/ciezary2.jpg",
     accentColor: "text-v3-lime border-v3-lime/30 bg-v3-lime/10",
     featured: true,
   },
@@ -165,7 +167,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
     focus: "Spalanie • Nogi • Wytrzymałość",
     description:
       "Dynamiczny trening choreograficzno-wytrzymałościowy z wykorzystaniem platformy step. Skutecznie podkręca metabolizm, wzmacnia mięśnie ud i łydek oraz gwarantuje solidną dawkę endorfin.",
-    image: "/images/silownia2.jpg",
+    image: "/images/20261125_081331.jpg",
     accentColor: "text-pink-400 border-pink-400/30 bg-pink-400/10",
   },
   {
@@ -178,7 +180,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
     focus: "Mięśnie głębokie • Postawa • Kontrola",
     description:
       "Płynny, świadomy trening wzmacniający centrum ciała (core), poprawiający stabilizację kręgosłupa oraz elastyczność mięśni bez nadmiernego obciążania stawów.",
-    image: "/images/women-zone.jpg",
+    image: "/images/file_00000000ae9c820c9e52bee5cfdad630.png",
     accentColor: "text-purple-400 border-purple-400/30 bg-purple-400/10",
   },
   {
@@ -204,7 +206,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
     focus: "Modelowanie • Jędrność • Siła",
     description:
       "Ukierunkowany trening dolnych partii ciała z użyciem gum oporowych mini-band, hantli i sztang. Skupiony na precyzyjnej aktywacji mięśni pośladkowych oraz wysmukleniu ud.",
-    image: "/images/women-zone.jpg",
+    image: "/images/WOMEN2.jpg",
     accentColor: "text-pink-400 border-pink-400/30 bg-pink-400/10",
   },
   {
@@ -217,7 +219,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
     focus: "Całe ciało • Rzeźba • Kondycja",
     description:
       "Zbalansowany trening angażujący wszystkie główne grupy mięśniowe podczas jednej jednostki. Łączy ćwiczenia wielostawowe z elementami wytrzymałościowymi dla harmonijnej sylwetki.",
-    image: "/images/silownia2.jpg",
+    image: "/images/file_00000000143882109e3e376de9944611.png",
     accentColor: "text-v3-lime border-v3-lime/30 bg-v3-lime/10",
   },
   {
@@ -230,7 +232,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
     focus: "Rytm • Energia • Kondycja",
     description:
       "Energetyczny trening cardio inspirowany rytmami latynoskimi. Łączy proste kroki taneczne z dynamicznym ruchem, pozwalając spalić setki kalorii w świetnej atmosferze.",
-    image: "/images/women-zone.jpg",
+    image: "/images/silownia2.jpg",
     accentColor: "text-amber-400 border-amber-400/30 bg-amber-400/10",
   },
   {
@@ -243,7 +245,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
     focus: "Plecy • Mobilizacja • Stabilizacja",
     description:
       "Zajęcia profilaktyczno-wzmacniające stworzone szczególnie dla osób pracujących przy biurku i kierowców. Wzmacniają gorset mięśniowy, rozluźniają spięty kark i odciążają odcinek lędźwiowy.",
-    image: "/images/silownia2.jpg",
+    image: "/images/20261125_081432.jpg",
     accentColor: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
   },
   {
@@ -256,7 +258,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
     focus: "Wzmocnienie • Równowaga • Energia",
     description:
       "Ogólnorozwojowy trening w umiarkowanym tempie, którego celem jest poprawa codziennej sprawności, wzmocnienie osłabionych partii mięśniowych i bezpieczny powrót do regularnej aktywności.",
-    image: "/images/silownia3.jpg",
+    image: "/images/20261125_081307.jpg",
     accentColor: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
   },
   {
@@ -269,7 +271,7 @@ export const FITNESS_CLASSES: ClubClassInfo[] = [
     focus: "Rozciąganie • Zakres ruchu • Relaks",
     description:
       "Płynne sesje rozciągające i mobilizujące całe ciało, dostępne w pełnym 60-minutowym wariancie Stretch&Flow oraz skondensowanej 30-minutowej formule na macie Fight Zone.",
-    image: "/images/fight1.png",
+    image: "/images/file_00000000f13c81f49bcfbde0df7700e7.png",
     accentColor: "text-sky-400 border-sky-400/30 bg-sky-400/10",
   },
 ];
